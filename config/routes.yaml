@@ -3,3 +3,9 @@ controllers:
         path: ../src/Controller/
         namespace: App\Controller
     type: attribute
+calcul:
+    resource:
+    path: /calcul/{nombre}
+    controller: App\Controller\MainController::indexter
+    requirements: 
+        nombre: '\d{1,2}|100' 

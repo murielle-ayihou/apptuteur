@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+{% block title %}Affichage des tuteurs{% endblock %}
+{% block body %} 
+    {% set colonnes = ['#','Nom', 'Prénom', 'Entreprise', 'Email', 'Téléphone', 'Nb étudiants', 'Actions']|upper %}
+    {% for tuteurs in tuteur %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ tuteur.nom }}</td>
+            <td>{{ tuteur.prenom }}</td>
+            <td>{{ tuteur.entreprise }}</td>
+            <td>{{ tuteur.email }}</td>
+            <td>{{ tuteur.telephone|default('—') }}</td>
+            <td>{{ tuteur.etudiants|length }}</td>
+            <td><a href="{{ path('tuteur_show', {id: tuteur.id}) }}">Voir</a></td>
+        </tr>
+    {% else %}
+        <tr><td colspan="7">Aucun tuteur</td></tr>
+    {% endfor %} 
+
+    <h5>{{ loop.length tuteur(s)}}</h5>
+
+{% endblock %}  
