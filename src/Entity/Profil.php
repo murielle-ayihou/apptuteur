@@ -59,6 +59,11 @@ class Profil
         return $this->dateNaissance;
     }
 
+    public function getAge(): int
+    {
+        return $this->dateNaissance->diff(new \DateTimeImmutable())->y;
+    }
+     
     public function setDateNaissance(\DateTimeImmutable $dateNaissance): static
     {
         $this->dateNaissance = $dateNaissance;
