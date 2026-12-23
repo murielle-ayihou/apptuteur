@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Profils – Affinités{% endblock %}
+
+{% block body %}
+<h1>Les profils</h1>
+
+{% for profil in profils %}
+    {% include 'profil/_carte.html.twig' %}
+    <a href="{{ path('profil_show', {id: profil.id}) }}">Voir</a>
+{% else %}
+    <p>Aucun profil.</p>
+{% endfor %}
+{% endblock %}

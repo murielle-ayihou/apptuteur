@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ profil.pseudo }} – Affinités{% endblock %}
+
+{% block body %}
+{% include 'profil/_carte.html.twig' %}
+
+<p>{{ profil.description }}</p>
+<p>Inscrit le {{ profil.dateInscription|date('d/m/Y à H:i') }}</p>
+
+<a href="{{ path('profil_index') }}">Retour à la liste</a>
+{% endblock %}
