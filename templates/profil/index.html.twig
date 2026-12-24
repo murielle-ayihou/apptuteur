@@ -4,6 +4,17 @@
 
 {% block body %}
 <h1>Les profils</h1>
+<form method="get" action="{{ path('profil_index') }}">
+    <label>Ville
+        <input name="ville" value="{{ ville }}">
+    </label>
+    <label>Pseudo
+        <input name="pseudo" value="{{ pseudo }}">
+    </label>
+    <button type="submit">Rechercher</button>
+</form>
+<a href="{{ path('profil_nouveau') }}">Nouveau</a>
+
 
 {% for profil in profils %}
     {% include 'profil/_carte.html.twig' %}

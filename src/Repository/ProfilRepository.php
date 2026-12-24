@@ -15,10 +15,30 @@ class ProfilRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Profil::class);
     }
+    
 
-    //    /**
-    //     * @return Profil[] Returns an array of Profil objects
-    //     */
+    /**
+    * @return Profil[] Returns an array of Profil objects
+    */
+    public function rechercher(string $ville, string $pseudo): array
+    {
+        $qb = $this->createQueryBuilder('p')
+            ->andWhere('p.actif = :actif')
+            ->setParameter('actif', true)
+            ->orderBy('p.pseudo', 'ASC');
+
+        if ($ville !== '') {
+            $qb->andWhere('p.ville = :ville')
+                ->setParameter('ville', $ville);
+        }
+
+        if ($pseudo !== '') {
+            $qb->andWhere('p.pseudo LIKE :pseudo')
+                ->setParameter('pseudo', '%' . $pseudo . '%');
+        }
+
+        return $qb->getQuery()->getResult();
+    }
     //    public function findByExampleField($value): array
     //    {
     //        return $this->createQueryBuilder('p')

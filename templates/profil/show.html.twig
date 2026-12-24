@@ -7,6 +7,6 @@
 
 <p>{{ profil.description }}</p>
 <p>Inscrit le {{ profil.dateInscription|date('d/m/Y à H:i') }}</p>
-
+<a href="{{ path('profil_modifier', {id: profil.id}) }}">Modifier</a>
 <a href="{{ path('profil_index') }}">Retour à la liste</a>
 {% endblock %}
