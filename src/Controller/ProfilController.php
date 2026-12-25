@@ -191,4 +191,11 @@ final class ProfilController extends AbstractController
                 'token_id' => 'profil_modifier_' . $id,
             ]);
     }
+    private function profilCourant(Request $request, ProfilRepository $repo): ?Profil
+    {
+        $id = $request->getSession()->get('profil_id');
+        $profil = $id ? $repo->find($id) : null;
+
+        return ($profil && $profil->isActif()) ? $profil : null;
+    }
 }

@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Choisir un profil</h1>
+
+    {% for profil in profils %}
+        {% include 'profil/_carte.html.twig' %}
+
+        <form method="post" action="{{ path('demo_choisir', {id: profil.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('demo_choisir') }}">
+            <button type="submit">Utiliser ce profil</button>
+        </form>
+    {% else %}
+        <p>Aucun profil.</p>
+    {% endfor %}
+{% endblock %}
