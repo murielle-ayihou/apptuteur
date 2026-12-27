@@ -32,13 +32,14 @@ final class ProfilController extends AbstractController
     }
 
     #[Route('/profils/{id<\d+>}', name:'profil_show',  methods: ['GET'])]
-    public function show(int $id, ProfilRepository $repo) : Response
+    public function show(int $id,Request $request, ProfilRepository $repo) : Response
     {
         $profil = $repo->find($id);
         if(!$profil){
             throw $this->createNotFoundException('Profil non trouvé');
         }
-        return $this->render('profil/show.html.twig', ['profil' => $profil]);
+        $moi = $this->profilCourant($request, $repo);
+        return $this->render('profil/show.html.twig', ['profil' => $profil, 'moi' => $moi,]);
     }
     #[Route('/profils/nouveau', name: 'profil_nouveau', methods: ['GET', 'POST'])]
     public function nouveau(Request $request, ProfilRepository $repo, EntityManagerInterface $em): Response

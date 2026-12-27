@@ -6,6 +6,9 @@
 {% include 'profil/_carte.html.twig' %}
 
 <p>{{ profil.description }}</p>
+{% if moi and moi.id != profil.id %}
+    {% include 'profil/_bouton_coeur.html.twig' %}
+{% endif %}
 <p>Inscrit le {{ profil.dateInscription|date('d/m/Y à H:i') }}</p>
 <a href="{{ path('profil_modifier', {id: profil.id}) }}">Modifier</a>
 <a href="{{ path('profil_index') }}">Retour à la liste</a>

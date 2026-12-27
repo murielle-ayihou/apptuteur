@@ -37,6 +37,9 @@
         {% for message in app.flashes('success') %}
             <p>{{ message }}</p>
         {% endfor %}
+        {% for message in app.flashes('error') %}
+            <p style="color:red">{{ message }}</p>
+        {% endfor %}
         <nav class="navbar">
         <div class="logo">MonSite</div>
         <ul class="nav-links">
