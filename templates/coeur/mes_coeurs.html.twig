@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Mes cœurs</h1>
+
+    <h2>Mes matchs</h2>
+    {% for coeur in matchs %}
+        {% include 'profil/_carte.html.twig' with {profil: coeur.destinataire} %}
+    {% else %}
+        <p>Vous n'avez encore aucun match.</p>
+    {% endfor %}
+
+    <h2>Cœurs envoyés</h2>
+    {% for coeur in envoyes %}
+        {% include 'profil/_carte.html.twig' with {profil: coeur.destinataire} %}
+        <p>Envoyé le {{ coeur.dateEnvoi|date('d/m/Y à H:i') }}</p>
+        <form method="post" action="{{ path('coeur_retirer', {id: coeur.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('coeur_retirer_' ~ coeur.id) }}">
+            <button type="submit">Retirer ce cœur</button>
+        </form>
+    {% else %}
+        <p>Vous n'avez encore envoyé aucun cœur.</p>
+    {% endfor %}
+
+    <h2>Cœurs reçus</h2>
+    {% for coeur in recus %}
+        {% include 'profil/_carte.html.twig' with {profil: coeur.emetteur} %}
+        <p>Reçu le {{ coeur.dateEnvoi|date('d/m/Y à H:i') }}</p>
+    {% else %}
+        <p>Vous n'avez encore reçu aucun cœur.</p>
+    {% endfor %}
+{% endblock %}

@@ -84,4 +84,65 @@ final class CoeurController extends AbstractController
 
         return ($profil && $profil->isActif()) ? $profil : null;
     }
+
+    //3.1.1: page mes coeurs
+    #[Route('/mes-coeurs', name :'coeur_mes_coeurs', methods: ['GET'])]
+    public function mesCoeurs(Request $request, ProfilRepository $profilRepo, CoeurRepository $coeurRepo): Response
+    {
+        $moi = $this->profilCourant($request, $profilRepo);
+        if(!$moi){
+            $this->addFlash('error', "Choississez d'abord un profil");
+            return $this->redirectToRoute('demo_connexion');
+        }
+        $envoyes = $coeurRepo->findBy(['emetteur' => $moi], ['dateEnvoi' => 'DESC']);
+        $recus = $coeurRepo->findBy(['destinataire' => $moi], ['dateEnvoi' => 'DESC']);
+        $matchs = $coeurRepo->findMatchs($moi);
+        return $this->render('coeur/mes_coeurs.html.twig', [
+            'envoyes' => $envoyes,
+            'recus' => $recus,
+            'matchs' => $matchs,
+        ]);
+
+    }
+
+    #[Route('/coeurs/{id<\d+>}/retirer', name: 'coeur_retirer', methods: ['POST'])]
+    public function retirer(
+        int $id,
+        Request $request,
+        ProfilRepository $profilRepo,
+        CoeurRepository $coeurRepo,
+        EntityManagerInterface $em
+    ): Response {
+        // vérifier le jeton CSRF
+        if (!$this->isCsrfTokenValid('coeur_retirer_' . $id, $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException('Jeton CSRF invalide');
+        }
+
+        // il faut un profil courant
+        $moi = $this->profilCourant($request, $profilRepo);
+        if (!$moi) {
+            $this->addFlash('error', "Choisissez d'abord un profil");
+            return $this->redirectToRoute('demo_connexion');
+        }
+
+        // charger le cœur : absent => 404
+        $coeur = $coeurRepo->find($id);
+        if (!$coeur) {
+            throw $this->createNotFoundException('Cœur introuvable');
+        }
+
+        // ce cœur doit avoir été envoyé par moi : sinon 403
+        if ($coeur->getEmetteur()->getId() !== $moi->getId()) {
+            throw $this->createAccessDeniedException('Ce cœur ne vous appartient pas');
+        }
+
+        // supprimer
+        $em->remove($coeur);
+        $em->flush();
+
+        $this->addFlash('success', 'Cœur retiré.');
+
+        return $this->redirectToRoute('coeur_mes_coeurs');
+    }
+
 }

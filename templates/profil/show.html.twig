@@ -6,7 +6,15 @@
 {% include 'profil/_carte.html.twig' %}
 
 <p>{{ profil.description }}</p>
-{% if moi and moi.id != profil.id %}
+{% if match %}
+    <p><strong>♥ C'est un match !</strong></p>
+{% elseif envoye %}
+    <p>Vous lui avez envoyé un cœur.</p>
+{% elseif recu %}
+    <p>Ce profil vous a envoyé un cœur.</p>
+{% endif %}
+
+{% if moi and moi.id != profil.id and not envoye %}
     {% include 'profil/_bouton_coeur.html.twig' %}
 {% endif %}
 <p>Inscrit le {{ profil.dateInscription|date('d/m/Y à H:i') }}</p>

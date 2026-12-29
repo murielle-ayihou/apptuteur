@@ -8,6 +8,7 @@ use App\Repository\ProfilRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Repository\CoeurRepository;
 
 final class ProfilController extends AbstractController
 {
@@ -32,14 +33,21 @@ final class ProfilController extends AbstractController
     }
 
     #[Route('/profils/{id<\d+>}', name:'profil_show',  methods: ['GET'])]
-    public function show(int $id,Request $request, ProfilRepository $repo) : Response
+    public function show(int $id,Request $request, ProfilRepository $repo, CoeurRepository $coeurRepo) : Response
     {
         $profil = $repo->find($id);
         if(!$profil){
             throw $this->createNotFoundException('Profil non trouvé');
         }
         $moi = $this->profilCourant($request, $repo);
-        return $this->render('profil/show.html.twig', ['profil' => $profil, 'moi' => $moi,]);
+         $envoye = false;
+        $recu = false;
+        if ($moi) {
+            $envoye = $coeurRepo->findOneBy(['emetteur' => $moi, 'destinataire' => $profil]) !== null;
+            $recu = $coeurRepo->findOneBy(['emetteur' => $profil, 'destinataire' => $moi]) !== null;
+        }
+        $match = $envoye && $recu;
+        return $this->render('profil/show.html.twig', ['profil' => $profil, 'moi' => $moi, 'envoye' => $envoye, 'recu' => $recu, 'match' => $match,]);
     }
     #[Route('/profils/nouveau', name: 'profil_nouveau', methods: ['GET', 'POST'])]
     public function nouveau(Request $request, ProfilRepository $repo, EntityManagerInterface $em): Response
