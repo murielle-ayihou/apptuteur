@@ -3,23 +3,29 @@
 {% block title %}Profils – Affinités{% endblock %}
 
 {% block body %}
-<h1>Les profils</h1>
-<form method="get" action="{{ path('profil_index') }}">
-    <label>Ville
-        <input name="ville" value="{{ ville }}">
-    </label>
-    <label>Pseudo
-        <input name="pseudo" value="{{ pseudo }}">
-    </label>
-    <button type="submit">Rechercher</button>
-</form>
-<a href="{{ path('profil_nouveau') }}">Nouveau</a>
+    <h1>Les profils</h1>
+    <p class="sous-titre">Trouvez la personne qui partage vos passions ♥</p>
+    <form class="filtres" method="get" action="{{ path('profil_index') }}">
+        <label>Ville
+            <input type="text" name="ville" value="{{ ville }}">
+        </label>
+        <label>Pseudo
+            <input type="text" name="pseudo" value="{{ pseudo }}">
+        </label>
+        <button type="submit" class="btn btn-plein">Rechercher</button>
+        <a class="btn btn-gris" href="{{ path('profil_nouveau') }}">Nouveau profil</a>
+    </form>
 
-
-{% for profil in profils %}
-    {% include 'profil/_carte.html.twig' %}
-    <a href="{{ path('profil_show', {id: profil.id}) }}">Voir</a>
-{% else %}
-    <p>Aucun profil.</p>
-{% endfor %}
+    <div class="grille">
+        {% for profil in profils %}
+            <article class="carte">
+                {% include 'profil/_carte.html.twig' %}
+                <div class="carte-actions">
+                    <a class="btn btn-gris" href="{{ path('profil_show', {id: profil.id}) }}">Voir</a>
+                </div>
+            </article>
+        {% else %}
+            <p class="vide">Aucun profil.</p>
+        {% endfor %}
+    </div>
 {% endblock %}

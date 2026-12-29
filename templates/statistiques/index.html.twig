@@ -1,40 +1,54 @@
 {% extends 'base.html.twig' %}
 
+{% block title %}Statistiques – Affinités{% endblock %}
+
 {% block body %}
     <h1>Statistiques</h1>
 
-    <p>Profils actifs : <strong>{{ nbProfils }}</strong></p>
-    <p>Cœurs envoyés au total : <strong>{{ nbCoeurs }}</strong></p>
+    <div class="stats">
+        <div class="stat">
+            <span class="stat-nombre">{{ nbProfils }}</span>
+            <span class="stat-libelle">profils actifs</span>
+        </div>
+        <div class="stat">
+            <span class="stat-nombre">{{ nbCoeurs }}</span>
+            <span class="stat-libelle">cœurs envoyés</span>
+        </div>
+    </div>
 
     <h2>Profils actifs par ville</h2>
-    <table>
-        <thead>
-            <tr><th>Ville</th><th>Nombre</th></tr>
-        </thead>
-        <tbody>
-            {% for ligne in parVille %}
-                <tr>
-                    <td>{{ ligne.ville }}</td>
-                    <td>{{ ligne.nombre }}</td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <div class="tableau-conteneur">
+        <table class="tableau">
+            <thead>
+                <tr><th>Ville</th><th>Nombre</th></tr>
+            </thead>
+            <tbody>
+                {% for ligne in parVille %}
+                    <tr>
+                        <td>{{ ligne.ville }}</td>
+                        <td>{{ ligne.nombre }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 
     <h2>Les profils les plus aimés</h2>
-    <table>
-        <thead>
-            <tr><th>Pseudo</th><th>Cœurs reçus</th></tr>
-        </thead>
-        <tbody>
-            {% for ligne in plusAimes %}
-                <tr>
-                    <td>{{ ligne.pseudo }}</td>
-                    <td>{{ ligne.nombre }}</td>
-                </tr>
-            {% else %}
-                <tr><td colspan="2">Aucun cœur pour le moment.</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <div class="tableau-conteneur">
+        <table class="tableau">
+            <thead>
+                <tr><th>Pseudo</th><th>Cœurs reçus</th></tr>
+            </thead>
+            <tbody>
+                {% for ligne in plusAimes %}
+                    <tr>
+                        <td>{{ ligne.pseudo }}</td>
+                        <td>{{ ligne.nombre }}</td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="2">Aucun cœur pour le moment.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 {% endblock %}

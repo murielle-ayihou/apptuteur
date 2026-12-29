@@ -1,74 +1,52 @@
-{# <!DOCTYPE html>
-<html>
+<!DOCTYPE html>
+<html lang="fr">
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}App Tuteur{% endblock %}</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
         {% block stylesheets %}
+            <link rel="stylesheet" href="{{ asset('css/app.css') }}">
         {% endblock %}
-
-        {% block javascripts %}
-        {% endblock %}
-
-        {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphp_hot_reload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
-</html> #}
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>
-            {% block title %}
-                App Tuteur 
-            {% endblock %} 
-            {% block stylesheets %} 
-                <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-            {% endblock %}
-        </title>
     </head>
     <body>
         {% set route = app.request.attributes.get('_route') %}
-        {% for message in app.flashes('success') %}
-            <p>{{ message }}</p>
-        {% endfor %}
-        {% for message in app.flashes('error') %}
-            <p style="color:red">{{ message }}</p>
-        {% endfor %}
         <nav class="navbar">
-        <div class="logo">MonSite</div>
-        <ul class="nav-links">
-            <li><a href="#">Etudiants</a></li>
-            <li><a href="#">Tuteurs</a></li>
-            <li><a href="#contact">Sujets</a></li>
-            <a href="{{ path('profil_index') }}" class="{{ route == 'profil_index' ? 'actif' : '' }}">Profils</a>
-            <a href="{{ path('profil_decouvrir') }}" class="{{ route == 'profil_decouvrir' ? 'actif' : '' }}">Découvrir</a>
-            <a href="{{ path('coeur_mes_coeurs') }}" class="{{ route == 'coeur_mes_coeurs' ? 'actif' : '' }}">Mes cœurs</a>
-            {% if app.session.get('profil_pseudo') %}
-                <a href="{{ path('coeur_mes_coeurs') }}">Mes cœurs</a>
-                Connecté·e : <strong>{{ app.session.get('profil_pseudo') }}</strong>
-                <form method="post" action="{{ path('demo_deconnexion') }}" style="display:inline">
-                    <input type="hidden" name="_token" value="{{ csrf_token('demo_deconnexion') }}">
-                    <button type="submit">Changer de profil</button>
-                </form>
-            {% else %}
-                <a href="{{ path('demo_connexion') }}">Choisir un profil</a>
-            {% endif %}
-        </ul>
+            <div class="logo">MonSite</div>
+            <ul class="nav-links">
+                <li><a href="#">Etudiants</a></li>
+                <li><a href="#">Tuteurs</a></li>
+                <li><a href="#contact">Sujets</a></li>
+                <li><a href="{{ path('profil_index') }}" class="{{ route == 'profil_index' ? 'actif' : '' }}">Profils</a></li>
+                <li><a href="{{ path('profil_decouvrir') }}" class="{{ route == 'profil_decouvrir' ? 'actif' : '' }}">Découvrir</a></li>
+                <li><a href="{{ path('stats_index') }}" class="{{ route == 'stats_index' ? 'actif' : '' }}">Statistiques</a></li>
+                {% if app.session.get('profil_pseudo') %}
+                    <li><a href="{{ path('coeur_mes_coeurs') }}" class="{{ route == 'coeur_mes_coeurs' ? 'actif' : '' }}">Mes cœurs</a></li>
+                    <li>
+                        Connecté·e : <strong>{{ app.session.get('profil_pseudo') }}</strong>
+                        <form method="post" action="{{ path('demo_deconnexion') }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('demo_deconnexion') }}">
+                            <button type="submit" class="btn-nav">Changer de profil</button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li><a href="{{ path('demo_connexion') }}">Choisir un profil</a></li>
+                {% endif %}
+            </ul>
         </nav>
 
-        {% block body %}
-        {% endblock %}
-        {% block javascript %} 
-        {% endblock %} 
-        <footer>
-            {{ 'now'|date('Y') }}
-        </footer>
-    </body>
+        <main class="container">
+            {% for message in app.flashes('success') %}
+                <p class="flash flash-success">{{ message }}</p>
+            {% endfor %}
+            {% for message in app.flashes('error') %}
+                <p class="flash flash-error">{{ message }}</p>
+            {% endfor %}
+
+            {% block body %}{% endblock %}
+        </main>
+
+        {% block javascript %}{% endblock %}
+<footer>© {{ 'now'|date('Y') }} MonSite · Projet Affinités</footer>    </body>
 </html>

@@ -1,7 +1,594 @@
-nav{
-    font-family: 'Courier New', Courier, monospace;
+/* Les couleurs du site : on les change ici pour tout modifier d'un coup */
+:root {
+    --bordeaux: #8a2746;
+    --bordeaux-fonce: #6e1d37;
+    --rose: #e8456b;
+    --rose-clair: #fde8ee;
+    --texte: #2b2d42;
+    --gris: #6b7280;
+    --rouge: #d64545;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* Fond : la photo de fleurs reste fixe derrière le site quand on fait défiler la page.
+   Le voile rose clair par-dessus la rend plus douce : 0.55 = voile léger.
+   Pour voir plus la photo, descendre vers 0.3. Pour la voir moins, monter vers 0.8.
+   La page fait au moins la hauteur de l'écran : le footer reste donc tout en bas. */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--texte);
+    background-color: #fff8fa;
+    background-image: linear-gradient(rgba(255, 248, 250, 0.55), rgba(255, 248, 250, 0.55)), url('../images/fleurs.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+a {
+    color: var(--bordeaux);
+}
+
+h1, h2 {
+    color: var(--bordeaux);
+    font-weight: 600;
+}
+
+h1 {
+    margin: 0 0 4px;
+    font-size: 1.5rem;
+}
+
+h2 {
+    margin: 18px 0 8px;
+    font-size: 1.1rem;
+}
+
+.sous-titre {
+    margin: 0 0 12px;
+    color: var(--gris);
+}
+
+/* Le contenu reste centré et ne touche jamais les bords de l'écran.
+   flex: 1 le fait grandir pour pousser le footer en bas. */
+.container {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 28px 32px;
+}
+
+/* ---------- Menu ---------- */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding: 6px 28px;
+    background: #4a2236;
     color: white;
-    font-size: 12;
-    font-weight: 400;
-    background-color: blue;
+}
+
+.logo {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: white;
+}
+
+.logo::before {
+    content: "♥ ";
+    color: #f08aa6;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+}
+
+.nav-links a {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 999px;
+    color: white;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* la page où l'on se trouve */
+.nav-links a.actif {
+    background: var(--rose);
+}
+
+.nav-links strong {
+    color: white;
+}
+
+.nav-links form {
+    display: inline;
+    margin-left: 4px;
+}
+
+.btn-nav {
+    padding: 4px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 999px;
+    background: transparent;
+    color: white;
+    font-family: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.btn-nav:hover {
+    background: white;
+    color: #4a2236;
+}
+
+/* ---------- Boutons ---------- */
+/* Par défaut un bouton est vide (juste un contour). Il se remplit au survol. */
+.btn {
+    display: inline-block;
+    padding: 4px 12px;
+    border: 1.5px solid var(--bordeaux);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--bordeaux);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: var(--bordeaux);
+    color: white;
+}
+
+.btn:focus-visible {
+    outline: 3px solid #f6a5b8;
+    outline-offset: 2px;
+}
+
+/* bouton plein : pour l'action principale d'un formulaire */
+.btn-plein {
+    background: var(--bordeaux);
+    color: white;
+}
+
+.btn-plein:hover {
+    background: var(--bordeaux-fonce);
+    border-color: var(--bordeaux-fonce);
+}
+
+/* bouton discret : liens secondaires (Voir, Modifier, Retour) */
+.btn-gris {
+    border-color: #d9c9d0;
+    color: var(--gris);
+}
+
+.btn-gris:hover {
+    background: #f4ebee;
+    border-color: #d9c9d0;
+    color: var(--texte);
+}
+
+.btn-supprimer {
+    border-color: var(--rouge);
+    color: var(--rouge);
+}
+
+.btn-supprimer:hover {
+    background: var(--rouge);
+    color: white;
+}
+
+/* ---------- Messages ---------- */
+.flash {
+    margin: 0 0 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.flash-success {
+    background: #e3f6ee;
+    border: 1px solid #b6e6d0;
+    color: #12633f;
+}
+
+.flash-error {
+    background: #fdeaea;
+    border: 1px solid #f4c2c2;
+    color: #8f2222;
+}
+
+/* ---------- Cartes de profil ---------- */
+/* 4 cartes par ligne sur grand écran, moins sur écran plus petit, 1 sur téléphone */
+.grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    gap: 12px;
+}
+
+/* La carte : une photo en haut, puis le contenu en dessous */
+.carte {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(138, 39, 70, 0.1);
+}
+
+.grille .carte {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.grille .carte:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(138, 39, 70, 0.18);
+}
+
+/* La photo (la même pour toutes les cartes) : un bandeau en haut de la carte.
+   La position « center 25% » garde les têtes des cygnes visibles.
+   Si l'image est introuvable, on voit le dégradé qui est derrière. */
+.carte-photo {
+    height: 110px;
+    background-image: url('../images/photo1.jpg'), linear-gradient(135deg, #f7b2c4, #c88bd0);
+    background-size: cover;
+    background-position: center 25%;
+}
+
+/* L'avatar est seul sur sa ligne, posé à cheval sur le bas de la photo */
+.avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    margin: -19px 0 0 14px;
+    border: 3px solid white;
+    border-radius: 50%;
+    background: var(--rose-clair);
+    color: var(--bordeaux);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* Sous l'avatar : le pseudo et « âge · ville » sur la même ligne */
+.carte-nom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 8px;
+    padding: 2px 14px 0;
+}
+
+.carte-pseudo {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.carte-infos {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--gris);
+}
+
+.carte-description {
+    margin: 2px 0 0;
+    padding: 0 14px;
+    font-size: 0.85rem;
+}
+
+.carte-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px 12px;
+}
+
+.carte-actions form {
+    margin: 0;
+}
+
+/* Dans une liste de cartes, « Voir » est un lien avec une flèche, en bas à droite */
+.grille .carte-actions a.btn-gris {
+    display: inline-flex;
+    align-items: center;
+    order: 2;
+    margin-left: auto;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    color: var(--bordeaux);
+    font-weight: 600;
+}
+
+.grille .carte-actions a.btn-gris::after {
+    content: "\00a0→";
+}
+
+.grille .carte-actions a.btn-gris:hover {
+    background: none;
+    color: var(--bordeaux-fonce);
+    text-decoration: underline;
+}
+
+.date-envoi {
+    margin: 0;
+    padding: 0 14px;
+    font-size: 0.75rem;
+    color: var(--gris);
+}
+
+/* ---------- Page d'un profil ---------- */
+/* La carte est centrée sur la page, plus large, avec plus d'air à l'intérieur */
+.carte-detail {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.carte-detail .carte-photo {
+    height: 200px;
+}
+
+.carte-detail .avatar {
+    width: 56px;
+    height: 56px;
+    margin: -28px 0 0 20px;
+    font-size: 1.3rem;
+}
+
+.carte-detail .carte-nom {
+    padding: 6px 20px 0;
+}
+
+.carte-detail .carte-pseudo {
+    font-size: 1.5rem;
+}
+
+.carte-detail .carte-infos {
+    font-size: 0.9rem;
+}
+
+.carte-detail .carte-description,
+.carte-detail .date-envoi,
+.carte-detail .badge {
+    margin-left: 0;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.carte-detail .carte-description {
+    margin-top: 8px;
+    font-size: 0.95rem;
+}
+
+.carte-detail .badge {
+    margin-left: 20px;
+    padding: 3px 10px;
+}
+
+/* Les boutons restent à gauche, séparés du texte par un trait fin */
+.carte-detail .carte-actions {
+    margin: 14px 20px 0;
+    padding: 14px 0 18px;
+    border-top: 1px solid #f0dfe5;
+}
+
+/* « Retour à la liste » : un simple lien à droite, avec une flèche devant */
+.carte-detail .carte-actions a:last-child {
+    margin-left: auto;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    color: var(--bordeaux);
+    font-weight: 500;
+}
+
+.carte-detail .carte-actions a:last-child::before {
+    content: "←\00a0";
+}
+
+.carte-detail .carte-actions a:last-child:hover {
+    background: none;
+    color: var(--bordeaux-fonce);
+    text-decoration: underline;
+}
+
+/* ---------- Badges ---------- */
+.badge {
+    display: inline-block;
+    align-self: flex-start;
+    margin: 6px 14px 2px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.badge-envoye {
+    background: #e8f0fe;
+    color: #1a56c4;
+}
+
+.badge-recu {
+    background: #fff3dc;
+    color: #9a5b00;
+}
+
+.badge-match {
+    background: var(--rose);
+    color: white;
+}
+
+/* ---------- Formulaires ---------- */
+.filtres {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(138, 39, 70, 0.1);
+}
+
+.filtres label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.75rem;
+    color: var(--gris);
+}
+
+input, textarea, select {
+    padding: 5px 10px;
+    border: 1px solid #e6d6dc;
+    border-radius: 999px;
+    background: white;
+    font-family: inherit;
+    font-size: 0.85rem;
+}
+
+textarea {
+    border-radius: 10px;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: 2px solid var(--rose);
+    border-color: transparent;
+}
+
+/* ---------- Statistiques ---------- */
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.stat {
+    flex: 1;
+    min-width: 140px;
+    padding: 10px 14px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(138, 39, 70, 0.1);
+}
+
+.stat-nombre {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--rose);
+}
+
+.stat-libelle {
+    font-size: 0.8rem;
+    color: var(--gris);
+}
+
+/* permet de faire défiler le tableau sur un petit écran */
+.tableau-conteneur {
+    overflow-x: auto;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(138, 39, 70, 0.1);
+}
+
+.tableau {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.tableau th, .tableau td {
+    padding: 6px 12px;
+    text-align: left;
+}
+
+.tableau th {
+    background: var(--rose-clair);
+    color: var(--bordeaux);
+    font-size: 0.75rem;
+}
+
+.tableau td {
+    border-top: 1px solid #f3e6ea;
+}
+
+/* message quand une liste est vide : il prend toute la largeur de la grille */
+.vide {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--gris);
+    font-style: italic;
+}
+
+/* Le footer : une bande discrète, toujours tout en bas de la page */
+footer {
+    padding: 10px 28px;
+    background: rgba(255, 255, 255, 0.75);
+    border-top: 1px solid #f0dfe5;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--gris);
+}
+
+/* ---------- Petits écrans (téléphone) ---------- */
+@media (max-width: 700px) {
+    .container {
+        padding: 16px 16px 28px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 6px 16px;
+    }
+
+    .filtres {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* 16px dans les champs : le téléphone ne zoome pas dessus */
+    input, textarea, select {
+        font-size: 16px;
+    }
+
+    /* boutons un peu plus hauts : faciles à toucher au doigt */
+    .btn {
+        min-height: 36px;
+        padding: 6px 14px;
+    }
+
+    .stat {
+        min-width: 100%;
+    }
 }

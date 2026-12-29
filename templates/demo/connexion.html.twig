@@ -1,16 +1,24 @@
 {% extends 'base.html.twig' %}
 
+{% block title %}Choisir un profil – Affinités{% endblock %}
+
 {% block body %}
     <h1>Choisir un profil</h1>
+    <p>Pour la démonstration, choisissez le profil au nom duquel vous naviguez.</p>
 
-    {% for profil in profils %}
-        {% include 'profil/_carte.html.twig' %}
-
-        <form method="post" action="{{ path('demo_choisir', {id: profil.id}) }}">
-            <input type="hidden" name="_token" value="{{ csrf_token('demo_choisir') }}">
-            <button type="submit">Utiliser ce profil</button>
-        </form>
-    {% else %}
-        <p>Aucun profil.</p>
-    {% endfor %}
+    <div class="grille">
+        {% for profil in profils %}
+            <article class="carte">
+                {% include 'profil/_carte.html.twig' %}
+                <div class="carte-actions">
+                    <form method="post" action="{{ path('demo_choisir', {id: profil.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('demo_choisir') }}">
+                        <button type="submit" class="btn btn-plein">Utiliser ce profil</button>
+                    </form>
+                </div>
+            </article>
+        {% else %}
+            <p class="vide">Aucun profil.</p>
+        {% endfor %}
+    </div>
 {% endblock %}

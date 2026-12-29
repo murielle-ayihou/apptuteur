@@ -54,7 +54,8 @@ class ProfilRepository extends ServiceEntityRepository
             ->orderBy('p.dateInscription', 'DESC');
 
         if ($ville !== '') {
-            // À TOI : même filtre que dans rechercher()
+             $qb->andWhere('p.ville = :ville')
+                ->setParameter('ville', $ville);
         }
 
         if ($ageMin !== null) {
@@ -65,7 +66,10 @@ class ProfilRepository extends ServiceEntityRepository
         }
 
         if ($ageMax !== null) {
-            // À TOI : âge <= ageMax <=> né strictement après (aujourd'hui - (ageMax + 1) ans)
+            // âge <= ageMax <=> né strictement après (aujourd'hui - (ageMax + 1) ans)
+            $qb->andWhere('p.dateNaissance > :neApres')
+            ->setParameter('neApres', $aujourdhui->modify('-' . ($ageMax + 1) . ' years'),
+                            Types::DATE_IMMUTABLE);
         }
 
         return $qb->getQuery()->getResult();

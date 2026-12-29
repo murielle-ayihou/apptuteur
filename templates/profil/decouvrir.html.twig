@@ -1,9 +1,11 @@
 {% extends 'base.html.twig' %}
 
+{% block title %}Découvrir – Affinités{% endblock %}
+
 {% block body %}
     <h1>Découvrir</h1>
 
-    <form method="get" action="{{ path('profil_decouvrir') }}">
+    <form class="filtres" method="get" action="{{ path('profil_decouvrir') }}">
         <label>Ville
             <input type="text" name="ville" value="{{ ville }}">
         </label>
@@ -13,20 +15,26 @@
         <label>Âge max
             <input type="number" name="ageMax" min="18" max="99" value="{{ ageMax }}">
         </label>
-        <button type="submit">Filtrer</button>
+        <button type="submit" class="btn btn-plein">Filtrer</button>
     </form>
 
     {% if erreur %}
-        <p style="color:red">{{ erreur }}</p>
+        <p class="flash flash-error">{{ erreur }}</p>
     {% endif %}
 
-    {% for profil in profils %}
-        {% include 'profil/_carte.html.twig' %}
-        <a href="{{ path('profil_show', {id: profil.id}) }}">Voir</a>
-        {% include 'profil/_bouton_coeur.html.twig' %}
-    {% else %}
-        {% if not erreur %}
-            <p>Aucun profil à découvrir.</p>
-        {% endif %}
-    {% endfor %}
+    <div class="grille">
+        {% for profil in profils %}
+            <article class="carte">
+                {% include 'profil/_carte.html.twig' %}
+                <div class="carte-actions">
+                    <a class="btn btn-gris" href="{{ path('profil_show', {id: profil.id}) }}">Voir</a>
+                    {% include 'profil/_bouton_coeur.html.twig' %}
+                </div>
+            </article>
+        {% else %}
+            {% if not erreur %}
+                <p class="vide">Aucun profil à découvrir.</p>
+            {% endif %}
+        {% endfor %}
+    </div>
 {% endblock %}

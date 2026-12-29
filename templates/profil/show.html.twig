@@ -3,21 +3,25 @@
 {% block title %}{{ profil.pseudo }} – Affinités{% endblock %}
 
 {% block body %}
-{% include 'profil/_carte.html.twig' %}
+    <article class="carte carte-detail">
+        {% include 'profil/_carte.html.twig' with {complet: true} %}
 
-<p>{{ profil.description }}</p>
-{% if match %}
-    <p><strong>♥ C'est un match !</strong></p>
-{% elseif envoye %}
-    <p>Vous lui avez envoyé un cœur.</p>
-{% elseif recu %}
-    <p>Ce profil vous a envoyé un cœur.</p>
-{% endif %}
+        {% if match %}
+            <p class="badge badge-match">♥ C'est un match !</p>
+        {% elseif envoye %}
+            <p class="badge badge-envoye">Vous lui avez envoyé un cœur</p>
+        {% elseif recu %}
+            <p class="badge badge-recu">Ce profil vous a envoyé un cœur</p>
+        {% endif %}
 
-{% if moi and moi.id != profil.id and not envoye %}
-    {% include 'profil/_bouton_coeur.html.twig' %}
-{% endif %}
-<p>Inscrit le {{ profil.dateInscription|date('d/m/Y à H:i') }}</p>
-<a href="{{ path('profil_modifier', {id: profil.id}) }}">Modifier</a>
-<a href="{{ path('profil_index') }}">Retour à la liste</a>
+        <p class="date-envoi">Inscrit le {{ profil.dateInscription|date('d/m/Y à H:i') }}</p>
+
+        <div class="carte-actions">
+            {% if moi and moi.id != profil.id and not envoye %}
+                {% include 'profil/_bouton_coeur.html.twig' %}
+            {% endif %}
+            <a class="btn btn-gris" href="{{ path('profil_modifier', {id: profil.id}) }}">Modifier</a>
+            <a class="btn btn-gris" href="{{ path('profil_index') }}">Retour à la liste</a>
+        </div>
+    </article>
 {% endblock %}

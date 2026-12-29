@@ -10,7 +10,7 @@ use App\Repository\ProfilRepository;
 
 final class StatistiqueController extends AbstractController
 {
-    #[Route('/statistique', name: 'stats_index')]
+    #[Route('/statistiques', name: 'stats_index')]
     public function index(ProfilRepository $profilRepo, CoeurRepository $coeurRepo): Response
     {
         return $this->render('statistiques/index.html.twig', [
