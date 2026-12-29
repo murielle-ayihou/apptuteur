@@ -207,4 +207,46 @@ final class ProfilController extends AbstractController
 
         return ($profil && $profil->isActif()) ? $profil : null;
     }
+
+    #[Route('/decouvrir', name: 'profil_decouvrir', methods: ['GET'])]
+public function decouvrir(Request $request, ProfilRepository $repo, CoeurRepository $coeurRepo): Response
+{
+    $moi = $this->profilCourant($request, $repo);
+    if (!$moi) {
+        $this->addFlash('error', "Choisissez d'abord un profil");
+        return $this->redirectToRoute('demo_connexion');
+    }
+
+    // les critères du formulaire
+    $ville = trim($request->query->get('ville', ''));
+    $ageMinTexte = trim($request->query->get('ageMin', ''));
+    $ageMaxTexte = trim($request->query->get('ageMax', ''));
+
+    // un âge devient un entier seulement s'il est fait de chiffres
+    $ageMin = ctype_digit($ageMinTexte) ? (int) $ageMinTexte : null;
+    $ageMax = ctype_digit($ageMaxTexte) ? (int) $ageMaxTexte : null;
+
+    $profils = [];
+    $erreur = null;
+
+    if ($ageMin !== null && $ageMax !== null && $ageMin > $ageMax) {
+        $erreur = "L'âge minimum ne peut pas dépasser l'âge maximum.";
+    } else {
+        // les identifiants à exclure : moi + ceux à qui j'ai déjà envoyé un cœur
+        $exclus = [$moi->getId()];
+        foreach ($coeurRepo->findBy(['emetteur' => $moi]) as $coeur) {
+            $exclus[] = $coeur->getDestinataire()->getId();
+        }
+
+        $profils = $repo->decouvrir($exclus, $ville, $ageMin, $ageMax);
+    }
+
+    return $this->render('profil/decouvrir.html.twig', [
+        'profils' => $profils,
+        'ville' => $ville,
+        'ageMin' => $ageMinTexte,
+        'ageMax' => $ageMaxTexte,
+        'erreur' => $erreur,
+    ]);
+}
 }

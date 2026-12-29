@@ -34,6 +34,7 @@
         </title>
     </head>
     <body>
+        {% set route = app.request.attributes.get('_route') %}
         {% for message in app.flashes('success') %}
             <p>{{ message }}</p>
         {% endfor %}
@@ -46,7 +47,9 @@
             <li><a href="#">Etudiants</a></li>
             <li><a href="#">Tuteurs</a></li>
             <li><a href="#contact">Sujets</a></li>
-            <a href="{{ path('profil_index') }}">Profils</a>
+            <a href="{{ path('profil_index') }}" class="{{ route == 'profil_index' ? 'actif' : '' }}">Profils</a>
+            <a href="{{ path('profil_decouvrir') }}" class="{{ route == 'profil_decouvrir' ? 'actif' : '' }}">Découvrir</a>
+            <a href="{{ path('coeur_mes_coeurs') }}" class="{{ route == 'coeur_mes_coeurs' ? 'actif' : '' }}">Mes cœurs</a>
             {% if app.session.get('profil_pseudo') %}
                 <a href="{{ path('coeur_mes_coeurs') }}">Mes cœurs</a>
                 Connecté·e : <strong>{{ app.session.get('profil_pseudo') }}</strong>
