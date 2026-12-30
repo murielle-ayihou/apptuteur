@@ -14,13 +14,6 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class CoeurController extends AbstractController
 {
-    // #[Route('/coeur', name: 'app_coeur')]
-    // public function index(): Response
-    // {
-    //     return $this->render('coeur/index.html.twig', [
-    //         'controller_name' => 'CoeurController',
-    //     ]);
-    // }
     #[Route('/profils/{id<\d+>}/coeur', name: 'coeur_envoyer', methods: ['POST'])]
     public function envoyer(
         int $id,

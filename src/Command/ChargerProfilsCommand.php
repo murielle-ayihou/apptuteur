@@ -14,7 +14,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 
 #[AsCommand(
     name: 'app:charger-profils',
-    description: 'Add a short description for your command',
+    description: 'Charge les profils de démonstration',
 )]
 class ChargerProfilsCommand extends Command
 {

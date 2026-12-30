@@ -376,9 +376,7 @@ h2 {
 }
 
 .carte-detail .carte-description,
-.carte-detail .date-envoi,
-.carte-detail .badge {
-    margin-left: 0;
+.carte-detail .date-envoi {
     padding-left: 20px;
     padding-right: 20px;
 }
@@ -390,7 +388,6 @@ h2 {
 
 .carte-detail .badge {
     margin-left: 20px;
-    padding: 3px 10px;
 }
 
 /* Les boutons restent à gauche, séparés du texte par un trait fin */
@@ -448,6 +445,7 @@ h2 {
 }
 
 /* ---------- Formulaires ---------- */
+/* Barre de recherche (Profils, Découvrir) */
 .filtres {
     display: flex;
     flex-wrap: wrap;
@@ -484,6 +482,63 @@ textarea {
 input:focus, textarea:focus, select:focus {
     outline: 2px solid var(--rose);
     border-color: transparent;
+}
+
+/* Formulaire de profil (création et modification) :
+   une carte blanche centrée, avec les champs les uns sous les autres */
+.formulaire {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 20px 24px 24px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(138, 39, 70, 0.1);
+}
+
+.formulaire h1 {
+    margin-bottom: 14px;
+}
+
+.formulaire form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* le texte au-dessus du champ, pas à côté */
+.formulaire label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--gris);
+}
+
+.formulaire input,
+.formulaire textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 10px;
+}
+
+.formulaire textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* les deux boutons côte à côte */
+.formulaire-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-top: 4px;
+}
+
+.formulaire .btn {
+    padding: 7px 18px;
+    font-size: 0.9rem;
 }
 
 /* ---------- Statistiques ---------- */
@@ -542,7 +597,7 @@ input:focus, textarea:focus, select:focus {
     border-top: 1px solid #f3e6ea;
 }
 
-/* message quand une liste est vide : il prend toute la largeur de la grille */
+/* message quand une liste est vide */
 .vide {
     grid-column: 1 / -1;
     margin: 0;
@@ -550,7 +605,7 @@ input:focus, textarea:focus, select:focus {
     font-style: italic;
 }
 
-/* Le footer : une bande discrète, toujours tout en bas de la page */
+/* Le footer */
 footer {
     padding: 10px 28px;
     background: rgba(255, 255, 255, 0.75);
@@ -560,7 +615,7 @@ footer {
     color: var(--gris);
 }
 
-/* ---------- Petits écrans (téléphone) ---------- */
+
 @media (max-width: 700px) {
     .container {
         padding: 16px 16px 28px;
